@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="LIFE OS — your personal AI life manager">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>LIFE OS — Personal Command Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root{--bg:#090d18;--panel:#101827;--panel2:#141f31;--line:#243248;--text:#edf3ff;--muted:#91a0b8;--accent:#8b9cff;--accent2:#6ee7d8;--red:#ff7f91;--amber:#ffc978;--green:#72dfad;--shadow:0 18px 50px #0005}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#26365c 0,transparent 42%),var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);padding:24px 16px;background:#0b1120cc;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px}.brand{display:flex;gap:12px;align-items:center;padding:0 10px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#91a2ff,#5ee2d2);display:grid;place-items:center;color:#0a1220;font-weight:900;font-family:'Space Grotesk';font-size:19px}.brand strong{font:700 18px 'Space Grotesk';letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px;margin-top:2px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:var(--muted);border:0;text-align:left;padding:12px 14px;border-radius:12px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1b2940;color:var(--text)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidefoot{margin-top:auto;color:var(--muted);font-size:11px;padding:12px}.main{min-width:0;padding:28px clamp(16px,3vw,42px) 60px;max-width:1600px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent2);text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:700}.top h1{font:600 clamp(24px,3vw,34px) 'Space Grotesk';margin:5px 0}.sub{color:var(--muted)}.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#172338;color:var(--text);padding:10px 14px;border-radius:11px;font-weight:600}.btn:hover{border-color:#7184b6}.btn.primary{background:linear-gradient(135deg,#9aa9ff,#6de1d2);color:#091322;border:0}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.status{font-size:11px;color:var(--muted);padding:8px 10px;border:1px solid var(--line);border-radius:99px}.status.ok{color:var(--green);border-color:#285c4c}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,#121d2e,#0f1726);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}.statlabel{color:var(--muted);font-size:12px}.statnum{font:700 30px 'Space Grotesk';margin:9px 0 4px}.statnote{font-size:11px;color:var(--muted)}.layout2{grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.sectionhead h2{font:600 17px 'Space Grotesk';margin:0}.pill{font-size:10px;padding:5px 8px;border-radius:99px;background:#202d43;color:#b9c8e3}.tasklist,.list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #25334a;border-radius:13px;background:#111b2b}.task .taskbody{flex:1;min-width:0}.tasktitle{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.taskmeta{color:var(--muted);font-size:11px;margin-top:4px}.priority{font-size:10px;border-radius:6px;padding:4px 7px;font-weight:700}.p1{background:#512a39;color:#ff9daf}.p2{background:#4b3b26;color:#ffd18a}.p3{background:#243a55;color:#a8c9ff}.p4{background:#293344;color:#b2bdce}.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed #34445c;border-radius:14px}.progress{height:7px;border-radius:20px;background:#26344a;overflow:hidden;margin-top:9px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#91a2ff,#65e1d1);border-radius:20px}.goal{padding:13px;border:1px solid #26354b;border-radius:13px}.goalrow{display:flex;justify-content:space-between;gap:12px}.goalname{font-weight:600}.goalmeta{color:var(--muted);font-size:11px;margin-top:4px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick button{padding:14px;text-align:left;background:#172338;border:1px solid var(--line);border-radius:13px;color:var(--text)}.quick b{display:block;margin-bottom:4px}.quick span{color:var(--muted);font-size:11px}.view{display:none}.view.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{background:#101a2a;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px;border-bottom:1px solid #243248;font-size:12px}th{color:var(--muted);font-weight:600;background:#111c2c}td{color:#dce6f7}tr:last-child td{border-bottom:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{color:var(--muted);font-size:11px}.field input,.field select,.field textarea{width:100%;background:#0b1423;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px}.field textarea{min-height:80px;resize:vertical}.field.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#030711c9;display:none;place-items:center;padding:18px;z-index:20}.modal.open{display:grid}.dialog{width:min(600px,100%);max-height:90vh;overflow:auto;background:#111c2c;border:1px solid #34445e;border-radius:20px;padding:22px;box-shadow:0 25px 90px #000a}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialoghead h2{font:600 19px 'Space Grotesk';margin:0}.close{background:transparent;color:var(--muted);border:0;font-size:22px}.scheduleitem{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #26354b}.scheduleitem:last-child{border:0}.time{font:600 12px 'Space Grotesk';color:var(--accent2)}.assistantbox{display:grid;gap:12px}.chatlog{display:grid;gap:10px;max-height:420px;overflow:auto}.bubble{padding:13px 15px;border-radius:14px;max-width:92%;line-height:1.5;white-space:pre-wrap}.bubble.ai{background:#1a2940;border:1px solid #2d405d}.bubble.user{background:#26365a;margin-left:auto}.chatinput{display:flex;gap:8px}.chatinput input{flex:1;min-width:0;background:#0b1423;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text)}.hint{color:var(--muted);font-size:11px;line-height:1.5}.connectpanel{background:#101c2d;border:1px solid #30415b;border-radius:16px;padding:16px;margin-bottom:18px}.connectrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.connectrow input{flex:1;min-width:180px;background:#091322;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:10px}.toast{position:fixed;bottom:20px;right:20px;background:#1c2b43;border:1px solid #52698e;color:var(--text);padding:12px 16px;border-radius:12px;display:none;z-index:40;box-shadow:var(--shadow)}.mobilebar{display:none}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.side{height:auto;position:relative;padding:14px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 4px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.sidefoot{display:none}.main{padding-top:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.layout2{grid-template-columns:1fr}}
+    @media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.top-actions .btn{flex:1}.stats{gap:9px}.card{padding:14px}.statnum{font-size:25px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.quick{grid-template-columns:1fr 1fr}.nav button{font-size:12px}.nav .ico{display:none}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="brandmark">L</div><div><strong>LIFE OS</strong><small>PERSONAL COMMAND CENTRE</small></div></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-view="dashboard"><span class="ico">◫</span>Overview</button>
+      <button data-view="tasks"><span class="ico">☑</span>Tasks</button>
+      <button data-view="goals"><span class="ico">◎</span>Goals</button>
+      <button data-view="planner"><span class="ico">▦</span>Day Planner</button>
+      <button data-view="analytics"><span class="ico">⌁</span>Analytics</button>
+      <button data-view="assistant"><span class="ico">✳</span>AI Manager</button>
+      <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+    </nav>
+    <div class="sidefoot">Built for deliberate progress.<br>Local-first interface · Google sync optional</div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><div class="eyebrow" id="todayLabel">YOUR PERSONAL COMMAND CENTRE</div><h1 id="pageTitle">Good morning.</h1><div class="sub" id="pageSub">Let's make today count.</div></div>
+      <div class="top-actions"><span class="status" id="syncStatus">● Local mode</span><button class="btn" id="connectTop">Connect Google</button><button class="btn primary" id="addTaskTop">＋ Add task</button></div>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="grid stats">
+        <div class="card"><div class="statlabel">Active tasks</div><div class="statnum" id="statActive">0</div><div class="statnote">Not yet completed</div></div>
+        <div class="card"><div class="statlabel">Completed this week</div><div class="statnum" id="statDone">0</div><div class="statnote">Keep the momentum</div></div>
+        <div class="card"><div class="statlabel">Overdue</div><div class="statnum" id="statOverdue">0</div><div class="statnote">Needs your attention</div></div>
+        <div class="card"><div class="statlabel">Goal progress</div><div class="statnum" id="statProgress">0%</div><div class="statnote">Average across active goals</div></div>
+      </div>
+      <div class="grid layout2">
+        <div class="card"><div class="sectionhead"><h2>Today's priorities</h2><button class="btn ghost" data-goto="tasks">View all →</button></div><div class="tasklist" id="todayTasks"></div></div>
+        <div class="card"><div class="sectionhead"><h2>Daily focus</h2><span class="pill" id="dayBadge">WEEKDAY</span></div><div style="font:600 22px 'Space Grotesk';margin:5px 0 8px" id="focusTitle">Choose your most important task</div><div class="sub" id="focusText">Your highest-impact task will appear here.</div><div class="progress"><span id="dayProgress" style="width:0%"></span></div><div class="statnote" id="dayProgressText" style="margin-top:8px">0 of 0 tasks completed</div><div style="height:16px"></div><div class="sectionhead"><h2>Quick actions</h2></div><div class="quick"><button data-action="schedule"><b>◷ Plan my day</b><span>Build today's timetable</span></button><button data-action="review"><b>✧ Daily review</b><span>Review progress and blockers</span></button><button data-action="goal"><b>◎ Add a goal</b><span>Define a milestone</span></button><button data-action="assistant"><b>✳ Ask manager</b><span>Get your next action</span></button></div></div>
+      </div>
+      <div class="grid layout2" style="margin-top:16px">
+        <div class="card"><div class="sectionhead"><h2>Goals in motion</h2><button class="btn ghost" data-goto="goals">Manage →</button></div><div class="list" id="dashGoals"></div></div>
+        <div class="card"><div class="sectionhead"><h2>Upcoming deadlines</h2><span class="pill">NEXT 7 DAYS</span></div><div class="list" id="upcoming"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-tasks">
+      <div class="sectionhead"><div><h2>Task command</h2><div class="sub">Capture everything. Execute what matters.</div></div><button class="btn primary" id="addTask">＋ New task</button></div>
+      <div class="toolbar"><input id="taskSearch" placeholder="Search tasks…"><select id="taskFilter"><option value="all">All statuses</option><option>Pending</option><option>In progress</option><option>Completed</option><option>Blocked</option></select><select id="priorityFilter"><option value="all">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></div>
+      <div class="tablewrap"><table><thead><tr><th>Task</th><th>Area</th><th>Priority</th><th>Deadline</th><th>Status</th><th>Score</th><th>Actions</th></tr></thead><tbody id="taskRows"></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-goals">
+      <div class="sectionhead"><div><h2>Goals & milestones</h2><div class="sub">Turn long-term ambition into measurable progress.</div></div><button class="btn primary" id="addGoal">＋ New goal</button></div>
+      <div class="grid" id="goalCards" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))"></div>
+    </section>
+
+    <section class="view" id="view-planner">
+      <div class="sectionhead"><div><h2>Daily schedule</h2><div class="sub" id="plannerDate"></div></div><div class="top-actions"><button class="btn" id="syncCalendar">Sync Calendar</button><button class="btn primary" id="makePlan">✧ Auto-plan my day</button></div></div>
+      <div class="connectpanel"><div class="sectionhead"><h2>Your planning rules</h2><span class="pill">ASIA/KOLKATA</span></div><div class="sub">Wake 05:30 · Workout morning · Fixed commitment weekdays 09:00–16:00 · Wind down 22:00 · Sleep 22:30. Weekends use a flexible schedule without the college block.</div></div>
+      <div class="card"><div class="sectionhead"><h2>Time blocks</h2><span class="pill" id="planCount">0 BLOCKS</span></div><div id="scheduleList"></div></div>
+    </section>
+
+    <section class="view" id="view-analytics">
+      <div class="sectionhead"><div><h2>Performance analytics</h2><div class="sub">Measure progress, not just busyness.</div></div></div>
+      <div class="grid stats"><div class="card"><div class="statlabel">Completion rate</div><div class="statnum" id="aRate">0%</div></div><div class="card"><div class="statlabel">Tasks completed</div><div class="statnum" id="aDone">0</div></div><div class="card"><div class="statlabel">Active goals</div><div class="statnum" id="aGoals">0</div></div><div class="card"><div class="statlabel">Overdue tasks</div><div class="statnum" id="aLate">0</div></div></div>
+      <div class="grid layout2"><div class="card"><div class="sectionhead"><h2>Goal progress</h2></div><div id="goalAnalytics" class="list"></div></div><div class="card"><div class="sectionhead"><h2>Workload health</h2></div><div id="healthNotes" class="list"></div></div></div>
+    </section>
+
+    <section class="view" id="view-assistant">
+      <div class="sectionhead"><div><h2>AI Life Manager</h2><div class="sub">A practical decision assistant powered by your task and goal data.</div></div><span class="pill">NO PAID AI API</span></div>
+      <div class="grid layout2"><div class="card assistantbox"><div class="chatlog" id="chatlog"><div class="bubble ai">I'm your LIFE OS manager. I can rank your work, identify risks, build a day plan and prepare a focused prompt for deeper ChatGPT guidance. I won't pretend to have changed anything unless you confirm it.</div></div><div class="chatinput"><input id="chatInput" placeholder="e.g. What should I work on next?"><button class="btn primary" id="sendChat">Send</button></div><div class="hint">This free built-in assistant uses transparent rules and your local records. It does not silently run an external language model. For deeper reasoning, use “Generate coaching prompt” and paste it into ChatGPT.</div></div>
+      <div class="card"><div class="sectionhead"><h2>Manager's briefing</h2><button class="btn" id="refreshBrief">Refresh</button></div><div id="briefing" class="list"></div><button class="btn primary" id="coachPrompt" style="margin-top:16px;width:100%">Generate coaching prompt ↗</button></div></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="sectionhead"><div><h2>Connections & preferences</h2><div class="sub">Your data stays in your Google account when connected.</div></div></div>
+      <div class="card" style="margin-bottom:16px"><h2 style="font:600 17px 'Space Grotesk'">Google account connection</h2><p class="sub">Connect using a Google OAuth client ID and a Google Sheet you own. The app uses Sheets API and Calendar API directly from your browser.</p><div class="field"><label>Google OAuth Client ID</label><input id="clientId" placeholder="123456789-abc.apps.googleusercontent.com"></div><div class="field" style="margin-top:12px"><label>Google Spreadsheet ID</label><input id="spreadsheetId" placeholder="ID from your Google Sheets URL"></div><div class="connectrow" style="margin-top:14px"><button class="btn primary" id="saveConnect">Save & connect Google</button><button class="btn" id="disconnect">Disconnect</button><span class="hint" id="googleHint">Not connected.</span></div></div>
+      <div class="card"><h2 style="font:600 17px 'Space Grotesk'">Your routine</h2><div class="formgrid"><div class="field"><label>Wake-up</label><input value="05:30" disabled></div><div class="field"><label>Sleep</label><input value="22:30" disabled></div><div class="field"><label>Fixed commitment</label><input value="09:00–16:00 weekdays" disabled></div><div class="field"><label>Workout</label><input value="Morning" disabled></div></div><p class="hint" style="margin-top:12px">Routine editing is intentionally fixed in this first build. Weekends are planned separately and do not receive the weekday fixed block.</p></div>
+      <div class="card" style="margin-top:16px"><h2 style="font:600 17px 'Space Grotesk'">Data controls</h2><p class="hint">Export a JSON backup or import one. Local browser data is stored on this device. Google sync writes the same records to your chosen spreadsheet.</p><div class="connectrow"><button class="btn" id="exportData">Export backup</button><label class="btn" for="importFile">Import backup</label><input type="file" id="importFile" accept="application/json" hidden><button class="btn danger" id="clearLocal">Clear local data</button></div></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="taskModal"><div class="dialog"><div class="dialoghead"><h2 id="taskModalTitle">Add task</h2><button class="close" data-close="taskModal">×</button></div><form id="taskForm"><input type="hidden" id="taskId"><div class="formgrid">
+  <div class="field full"><label>Task title *</label><input id="tTitle" required placeholder="e.g. Complete ESP32 sensor prototype"></div>
+  <div class="field"><label>Life area</label><select id="tArea"><option>Academics</option><option>Career</option><option>Projects</option><option>Fitness</option><option>Personal growth</option><option>Finance</option><option>Personal life</option><option>Business</option></select></div>
+  <div class="field"><label>Linked goal</label><select id="tGoal"><option value="">No linked goal</option></select></div>
+  <div class="field"><label>Deadline</label><input id="tDeadline" type="date"></div>
+  <div class="field"><label>Estimated minutes</label><input id="tMinutes" type="number" min="15" max="480" value="60"></div>
+  <div class="field"><label>Importance (1–5)</label><select id="tImportance"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></div>
+  <div class="field"><label>Urgency (1–5)</label><select id="tUrgency"><option>5</option><option>4</option><option selected>3</option><option>2</option><option>1</option></select></div>
+  <div class="field"><label>Priority label</label><select id="tPriority"><option>P1</option><option selected>P2</option><option>P3</option><option>P4</option></select></div>
+  <div class="field"><label>Status</label><select id="tStatus"><option>Pending</option><option>In progress</option><option>Completed</option><option>Blocked</option></select></div>
+  <div class="field full"><label>Next action / notes</label><textarea id="tNotes" placeholder="What is the very next physical action?"></textarea></div>
+  </div><div class="connectrow" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" data-close="taskModal">Cancel</button><button class="btn primary" type="submit">Save task</button></div></form></div></div>
+
+<div class="modal" id="goalModal"><div class="dialog"><div class="dialoghead"><h2>Add goal</h2><button class="close" data-close="goalModal">×</button></div><form id="goalForm"><div class="formgrid">
+  <div class="field full"><label>Goal title *</label><input id="gTitle" required placeholder="e.g. Build a strong embedded portfolio"></div>
+  <div class="field"><label>Life area</label><select id="gArea"><option>Career</option><option>Academics</option><option>Projects</option><option>Fitness</option><option>Personal growth</option><option>Finance</option><option>Personal life</option><option>Business</option></select></div>
+  <div class="field"><label>Target date</label><input id="gDate" type="date"></div>
+  <div class="field"><label>Success measure</label><input id="gMeasure" placeholder="e.g. 3 deployed projects"></div>
+  <div class="field"><label>Progress %</label><input id="gProgress" type="number" min="0" max="100" value="0"></div>
+  <div class="field full"><label>Why it matters / next milestone</label><textarea id="gWhy"></textarea></div>
+  </div><div class="connectrow" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn" data-close="goalModal">Cancel</button><button class="btn primary">Save goal</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="./app.js"></script>
+</body></html>
